@@ -1,0 +1,32 @@
+# ── Xcode ────────────────────────────────────────────────────────────────────
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.moved-aside
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# ── Swift Package Manager ─────────────────────────────────────────────────────
+.build/
+.swiftpm/
+
+# ── CocoaPods (if used) ───────────────────────────────────────────────────────
+Pods/
+Podfile.lock
+
+# ── Local config (contains secrets) ──────────────────────────────────────────
+Config.xcconfig
+Config.local.xcconfig
+
+# ── OS artefacts ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Fastlane ─────────────────────────────────────────────────────────────────
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output

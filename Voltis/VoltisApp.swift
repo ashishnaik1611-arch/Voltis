@@ -2,31 +2,22 @@
 //  VoltisApp.swift
 //  Voltis
 //
-//  Created by Ashish K P on 17/05/26.
-//
 
 import SwiftUI
-import SwiftData
 
 @main
 struct VoltisApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    @AppStorage("isDarkMode") private var isDarkMode = false
+
+    // Single FocusManager instance shared across all views
+    @StateObject private var focusManager = FocusManager.shared
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SplashView()
+                .environmentObject(focusManager)
+                .preferredColorScheme(isDarkMode ? .dark : .light)
         }
-        .modelContainer(sharedModelContainer)
     }
 }

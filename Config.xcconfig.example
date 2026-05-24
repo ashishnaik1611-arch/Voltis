@@ -1,0 +1,4 @@
+// Config.xcconfig.example
+// Copy this to Config.xcconfig (or Config.local.xcconfig) and fill in your values.
+
+API_BASE_URL = http://<YOUR_LOCAL_IP>:8000
